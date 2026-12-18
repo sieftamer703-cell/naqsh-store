@@ -357,5 +357,9 @@ async function boot(){
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#drawer').classList.contains('on')) closeCart() });
   $('#pd').addEventListener('click', e => { if(e.target.id === 'pd') e.currentTarget.close() });
+  const hero = document.querySelector('.hero'), fab = document.getElementById('waFab');
+  if(hero && fab && 'IntersectionObserver' in window){
+    new IntersectionObserver(([e]) => fab.classList.toggle('show', !e.isIntersecting), {rootMargin:'-40px 0px 0px 0px'}).observe(hero);
+  } else if(fab){ fab.classList.add('show') }
 }
 document.addEventListener('DOMContentLoaded', boot);
