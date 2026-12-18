@@ -217,7 +217,7 @@ footer .qr{width:112px;height:112px;background:#fff;padding:6px;border-radius:3p
 @media(max-width:1024px){
  :root{--h:112px}
  .nav{flex-wrap:wrap;height:auto;padding:9px 0 8px;gap:10px}
- .nav nav{display:flex;order:3;width:100%;justify-content:space-between;margin:0;font-size:13.5px;gap:10px;overflow-x:auto}
+ .nav nav{display:flex;order:3;width:100%;justify-content:space-between;margin:0;font-size:12.5px;gap:6px;overflow-x:auto;scrollbar-width:none}
  .hero{grid-template-columns:1fr}
  .hero .pic{order:-1;min-height:46vh}
  .hero .in{max-width:none;padding-inline:24px}
