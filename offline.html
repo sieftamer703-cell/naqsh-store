@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نقش — مفيش نت</title>
+<meta name="theme-color" content="#2b1c15">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<style>
+:root{--esp:#2b1c15;--cream:#faf5ec;--gold:#be9557;--muted:#7c6857}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--cream);color:#241811;
+ font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;display:grid;place-items:center;
+ padding:32px 22px calc(32px + env(safe-area-inset-bottom,0px));text-align:center}
+.box{max-width:380px}
+img{width:76px;height:76px;border-radius:16px;margin:0 auto 20px;display:block;box-shadow:0 20px 44px -22px rgba(43,28,21,.6)}
+h1{font-size:21px;margin:0 0 10px;color:var(--esp)}
+p{color:#5c4a3b;font-size:14.5px;line-height:1.7;margin:0 0 22px}
+button{font:inherit;font-weight:700;background:var(--esp);color:#fff;border:0;border-radius:3px;padding:13px 26px;cursor:pointer}
+button:active{transform:scale(.98)}
+a{display:block;margin-top:18px;color:var(--muted);font-size:13px;text-decoration:none;border-bottom:1px solid rgba(190,149,87,.5);padding-bottom:2px;width:fit-content;margin-inline:auto}
+.gold{color:var(--gold);letter-spacing:.2em;font-size:11px;font-weight:700;display:block;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="icons/icon-192.png" alt="نقش">
+  <span class="gold">NAQSH</span>
+  <h1>مفيش نت دلوقتي</h1>
+  <p>الصفحة اللي طلبتها محتاجة نت أول مرة بس. باقي المتجر شغال من غير نت لو فتحته قبل كده.</p>
+  <button onclick="location.reload()">جرّب تاني</button>
+  <a href="./">رجوع للمتجر</a>
+</div>
+</body>
+</html>

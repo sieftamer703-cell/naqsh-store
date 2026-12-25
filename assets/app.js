@@ -1,4 +1,5 @@
 /* NAQSH storefront */
+const BOOT_T0 = (typeof performance !== 'undefined' ? performance.now() : 0);
 const PHONE = '201021199543';
 const WA = t => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t);
 const SITE = 'https://sieftamer703-cell.github.io/naqsh-store/';
@@ -30,11 +31,19 @@ const I18N = {
   footAbout:'مصنع تابلوهات — خط عربي، بروز، ومذهّب. جملة وقطاعي.',
   footContact:'اطلب أو استفسر', footFollow:'تابعنا', footPay:'الدفع', footQr:'امسح الكود',
   copy:'© نقش — كل الحقوق محفوظة', copy2:'مصنع تابلوهات · القاهرة · مصر', wa:'واتساب',
+  tabHome:'الرئيسية', tabShop:'المجموعة', tabCart:'السلة', tabWa:'واتساب',
+  sizeTitle:'المقاس', sizeCustom:'مقاس تاني', sizeCustomPh:'اكتب المقاس (مثال 80×120)',
+  sizeNote:'كل التصاميم بكل المقاسات. اختار من القائمة أو اكتب مقاسك.',
+  qtyLabel:'الكمية', orderNow:'اطلب على واتساب', share:'مشاركة', back:'رجوع',
+  pvCode:'كود', linkCopied:'تم نسخ لينك القطعة',
+  pvNote:'تابلوه نقش — خط عربي، بروز ثلاثي الأبعاد، وورق ذهب. من المصنع على طول.',
+  waOrder:'مرحبا نقش، عايز أطلب التابلوه', sizeWord:'مقاس', qtyWord:'الكمية',
+  pieceName:c => 'تابلوه ' + c, cardSub:'تابلوه نقش · من المصنع',
   cartTitle:'سلة الطلب', cartEmpty:'السلة فاضية. اختار قطعة من المجموعة وارجع هنا.',
   items:'قطعة', remove:'شيل', addToCart:'ضيف للسلة', view:'التفاصيل', askWa:'اسأل على واتساب',
   note:'كل التصاميم متاحة بكل المقاسات — ولو عندك مقاس مخصوص اطلبه في الملاحظات.',
   all:'الكل', results:n=>`${n} قطعة`,
-  cats:{calligraphy:'خط عربي',relief:'بروز',floral:'ورود وذهب',scenes:'مناظر وبورتريه'},
+  cats:{calligraphy:'خط عربي',relief:'بروز',floral:'ورود وذهب',scenes:'مناظر وبورتريه',canvas:'كانفس مشدود',gold:'بإطار ذهبي',islamic:'إسلامي',light:'كانفس مضئ'},
   orderTitle:'بيانات الطلب', fName:'الاسم', fPhone:'رقم الموبايل', fGov:'المحافظة',
   fAddr:'العنوان بالتفصيل', fNotes:'ملاحظات (المقاس، التصميم، أي حاجة)', fNotesPh:'اختياري',
   chooseGov:'اختار المحافظة', submit:'ابعت الطلب على واتساب',
@@ -75,11 +84,19 @@ const I18N = {
   footAbout:'A tableau workshop — calligraphy, relief and gold leaf. Wholesale and retail.',
   footContact:'Order or ask', footFollow:'Follow us', footPay:'Payment', footQr:'Scan the code',
   copy:'© NAQSH — all rights reserved', copy2:'Tableau workshop · Cairo · Egypt', wa:'WhatsApp',
+  tabHome:'Home', tabShop:'Collection', tabCart:'Cart', tabWa:'WhatsApp',
+  sizeTitle:'Size', sizeCustom:'Other size', sizeCustomPh:'Your size (e.g. 80×120)',
+  sizeNote:'Every design comes in every size. Pick one from the list or write your own.',
+  qtyLabel:'Quantity', orderNow:'Order on WhatsApp', share:'Share', back:'Back',
+  pvCode:'Code', linkCopied:'Link copied',
+  pvNote:'A Naqsh tableau — Arabic calligraphy, three-dimensional relief and gold leaf. Straight from the workshop.',
+  waOrder:'Hello NAQSH, I would like to order tableau', sizeWord:'size', qtyWord:'qty',
+  pieceName:c => c + ' tableau', cardSub:'Naqsh tableau · from the workshop',
   cartTitle:'Your order', cartEmpty:'Your cart is empty. Pick a piece from the collection and come back.',
   items:'pcs', remove:'Remove', addToCart:'Add to cart', view:'Details', askWa:'Ask on WhatsApp',
   note:'Every design is available in every size — if you need a specific size, add it in the notes.',
   all:'All', results:n=>`${n} pieces`,
-  cats:{calligraphy:'Calligraphy',relief:'Relief',floral:'Florals & gold',scenes:'Scenes & portraits'},
+  cats:{calligraphy:'Calligraphy',relief:'Relief',floral:'Florals & gold',scenes:'Scenes & portraits',canvas:'Canvas on stretcher',gold:'Gold frame',islamic:'Islamic',light:'LED canvas'},
   orderTitle:'Order details', fName:'Name', fPhone:'Mobile number', fGov:'Governorate',
   fAddr:'Full address', fNotes:'Notes (size, design, anything)', fNotesPh:'Optional',
   chooseGov:'Choose governorate', submit:'Send the order on WhatsApp',
@@ -106,7 +123,7 @@ const GOVS = [
  ['البحر الأحمر','Red Sea'],['الوادي الجديد','New Valley'],['مطروح','Matruh']
 ];
 
-const state = { lang:'ar', cat:'all', q:'', products:[], cart:[], open:null };
+const state = { lang:'ar', cat:'all', q:'', products:[], sizes:[], cats:null, cart:[], open:null, pv:null, pvDirect:false };
 
 const T = k => (I18N[state.lang][k] ?? I18N.ar[k] ?? k);
 const store = {
@@ -118,8 +135,16 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- rendering ---------- */
-function catLabel(c){ return T('cats')[c] || c }
-function catKeys(){ return ['all','calligraphy','relief','floral','scenes'] }
+function catLabel(c){
+  const map = state.cats || {};
+  return map[c] || (T('cats') || {})[c] || c;
+}
+/* the categories come from the catalog itself, so new folders need no code change */
+function catKeys(){
+  const seen = [];
+  state.products.forEach(p => { if(p.cat && seen.indexOf(p.cat) === -1) seen.push(p.cat) });
+  return ['all'].concat(seen);
+}
 
 function renderChips(){
   const box = $('#chips'); if(!box) return;
@@ -138,28 +163,29 @@ function visible(){
   return state.products.filter(p => {
     if(state.cat !== 'all' && p.cat !== state.cat) return false;
     if(!q) return true;
-    const hay = (p.code + ' ' + catLabel(p.cat) + ' ' + p.cat).toLowerCase();
+    const hay = (p.code + ' ' + (p.name || '') + ' ' + catLabel(p.cat) + ' ' + p.cat).toLowerCase();
     return hay.includes(q);
   });
 }
 
 function cardHTML(p){
   const alt = (state.lang === 'ar' ? 'تابلوه نقش ' : 'Naqsh tableau ') + p.code;
+  const name = p.name || catLabel(p.cat);
   return `<article class="card">
     <div class="ph">
-      <img src="${p.img}" alt="${esc(alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async">
-      <div class="acts">
-        <button type="button" class="btn gold" data-add="${p.code}">${esc(T('addToCart'))}</button>
-        <button type="button" class="btn ghost" data-view="${p.code}" style="background:#fff">${esc(T('view'))}</button>
-      </div>
+      <a class="ph-link" href="#/p/${p.code}" aria-label="${esc(name + ' · ' + p.code)}">
+        <img src="${p.img}" alt="${esc(alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async">
+      </a>
+      <button class="quickadd" type="button" data-add="${p.code}" aria-label="${esc(T('addToCart'))} · ${esc(p.code)}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
     </div>
     <div class="body">
       <span class="cat">${esc(catLabel(p.cat))}</span>
-      <h3>${esc(p.code)}</h3>
-      <span class="code">${esc(state.lang==='ar' ? 'تابلوه نقش · من المصنع' : 'Naqsh tableau · from the workshop')}</span>
+      <a class="ttl" href="#/p/${p.code}"><h3>${esc(p.name || p.code)}</h3></a>
+      <span class="code">${esc(T('cardSub'))}</span>
       <div class="row">
-        <a href="${WA(T('waAsk') + p.code.replace('NQ-',''))}" target="_blank" rel="noopener">${esc(T('askWa'))}</a>
-        <button type="button" data-view="${p.code}" style="font-weight:700;color:var(--gold)">${esc(T('view'))} →</button>
+        <a class="go" href="#/p/${p.code}">${esc(T('view'))} →</a>
       </div>
     </div>
   </article>`;
@@ -172,63 +198,184 @@ function renderGrid(){
   const rc = $('#resultCount'); if(rc) rc.textContent = T('results')(list.length);
   const hc = $('#heroCount'); if(hc) hc.textContent = T('results')(state.products.length);
   grid.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => { addToCart(b.dataset.add); openCart(); }));
-  grid.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => openProduct(b.dataset.view)));
 }
 
-/* ---------- product dialog ---------- */
-function openProduct(code){
-  const p = state.products.find(x => x.code === code); if(!p) return;
-  const d = $('#pd');
-  $('#pdBody').innerHTML = `
-    <div class="pic"><img src="${p.img}" alt="${esc(p.code)}" width="${p.w}" height="${p.h}"></div>
-    <div class="info">
+/* ---------- product page ---------- */
+/* keep a size like 80×120 from flipping to 120×80 in Arabic text */
+const ltr = s => '\u2066' + s + '\u2069';
+function productMessage(p, size, qty){
+  const L = I18N[state.lang];
+  let m = `${L.waOrder} ${p.code}`;
+  if(size) m += ` — ${L.sizeWord} ${ltr(size)}`;
+  if(qty > 1) m += ` — ${L.qtyWord} ${qty}`;
+  return m;
+}
+
+function syncPv(p){
+  if(!state.pv) return;
+  const size = state.pv.size;
+  const custom = !!size && state.sizes.indexOf(size) === -1;
+  document.querySelectorAll('#pvSizes .size').forEach(b => {
+    const v = b.dataset.size;
+    b.setAttribute('aria-pressed', String(v === '' ? (!size || custom) : v === size));
+  });
+  const inp = $('#pvCustom'); if(inp) inp.hidden = !(!size || custom);
+  const q = $('#pvQty'); if(q) q.value = state.pv.qty;
+  const order = $('#pvOrder'); if(order) order.href = WA(productMessage(p, size, state.pv.qty));
+}
+
+function renderProduct(code){
+  const p = state.products.find(x => x.code === code);
+  if(!p){ showPv(false); return; }
+  if(!state.pv || state.pv.code !== code) state.pv = {code, size:'', qty:1};
+  const name = p.name || T('pieceName')(catLabel(p.cat));
+  const size = state.pv.size;
+  const custom = !!size && state.sizes.indexOf(size) === -1;
+  const alt = (state.lang === 'ar' ? 'تابلوه نقش ' : 'Naqsh tableau ') + p.code;
+  $('#pvCrumb').textContent = p.code;
+  $('#pvScroll').innerHTML = `
+    <div class="pv-img"><img src="${p.img}" alt="${esc(alt)}" width="${p.w}" height="${p.h}" decoding="async"></div>
+    <div class="pv-info">
       <span class="cat">${esc(catLabel(p.cat))}</span>
-      <h3>${esc(p.code)}</h3>
-      <span class="code">${esc(state.lang==='ar' ? 'تابلوه نقش — من المصنع' : 'Naqsh tableau — from the workshop')}</span>
-      <p>${esc(T('note'))}</p>
+      <h1>${esc(name)}</h1>
+      <span class="pv-code">${esc(T('pvCode'))} · ${esc(p.code)}</span>
+      <p>${esc(T('pvNote'))}</p>
+      <div class="pv-block">
+        <h4>${esc(T('sizeTitle'))}</h4>
+        <div class="sizes" id="pvSizes">
+          ${state.sizes.map(s => `<button type="button" class="size" data-size="${esc(s)}" aria-pressed="${s === size}"><span dir="ltr">${esc(s)}</span></button>`).join('')}
+          <button type="button" class="size alt" data-size="" aria-pressed="${!size || custom}">${esc(T('sizeCustom'))}</button>
+        </div>
+        <input class="size-input" id="pvCustom" type="text" placeholder="${esc(T('sizeCustomPh'))}" value="${custom ? esc(size) : ''}" ${(!size || custom) ? '' : 'hidden'}>
+        <span class="hint">${esc(T('sizeNote'))}</span>
+      </div>
+      <div class="pv-block pv-qty">
+        <h4>${esc(T('qtyLabel'))}</h4>
+        <div class="qty"><button type="button" data-dec aria-label="−">−</button><input id="pvQty" value="${state.pv.qty}" inputmode="numeric" aria-label="${esc(T('qtyLabel'))}"><button type="button" data-inc aria-label="+">+</button></div>
+      </div>
       <div class="meta">
         <span>${esc(T('metaFactory'))}</span>
         <span>${esc(T('metaSizes'))}</span>
         <span>${esc(T('metaShip'))}</span>
       </div>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <div class="qty"><button type="button" data-dec>−</button><input id="pdQty" value="1" inputmode="numeric" aria-label="qty"><button type="button" data-inc>+</button></div>
-        <button type="button" class="btn gold" id="pdAdd">${esc(T('addToCart'))}</button>
-      </div>
-      <div class="cta"><a class="btn wa" href="${WA(T('waAsk') + p.code.replace('NQ-',''))}" target="_blank" rel="noopener">${esc(T('askWa'))}</a></div>
     </div>`;
-  const qty = $('#pdQty');
-  $('#pdBody [data-dec]').onclick = () => qty.value = Math.max(1, (+qty.value || 1) - 1);
-  $('#pdBody [data-inc]').onclick = () => qty.value = Math.min(99, (+qty.value || 1) + 1);
-  $('#pdAdd').onclick = () => { addToCart(p.code, +qty.value || 1); d.close(); openCart(); };
-  if(!d.open) d.showModal();
+  $('#pvBar').innerHTML = `
+    <button type="button" class="btn ghost" id="pvAdd">${esc(T('addToCart'))}</button>
+    <a class="btn wa" id="pvOrder" href="${WA(productMessage(p, size, state.pv.qty))}" target="_blank" rel="noopener">${esc(T('orderNow'))}</a>`;
+
+  $('#pvSizes').addEventListener('click', e => {
+    const b = e.target.closest('[data-size]'); if(!b) return;
+    const inp = $('#pvCustom');
+    if(b.dataset.size === ''){ inp.hidden = false; state.pv.size = inp.value.trim(); inp.focus(); }
+    else state.pv.size = b.dataset.size;
+    syncPv(p);
+  });
+  $('#pvCustom').addEventListener('input', e => { state.pv.size = e.target.value.trim(); syncPv(p) });
+  $('#pvQty').addEventListener('input', e => { state.pv.qty = Math.max(1, Math.min(99, parseInt(e.target.value, 10) || 1)); syncPv(p) });
+  $('#pvScroll').querySelectorAll('[data-dec],[data-inc]').forEach(b => b.addEventListener('click', () => {
+    state.pv.qty = Math.max(1, Math.min(99, state.pv.qty + (b.hasAttribute('data-inc') ? 1 : -1)));
+    syncPv(p);
+  }));
+  $('#pvAdd').addEventListener('click', () => { addToCart(p.code, state.pv.qty, state.pv.size); openCart() });
+  syncPv(p);
+}
+
+function showPv(on){
+  const pv = $('#pv'); if(!pv) return;
+  pv.classList.toggle('on', on);
+  pv.setAttribute('aria-hidden', String(!on));
+  document.body.classList.toggle('lock', on);
+}
+
+function openProduct(code){
+  if(!state.products.some(x => x.code === code)) return;
+  if(location.hash === '#/p/' + code) renderProduct(code);
+  else location.hash = '#/p/' + code;
+}
+
+function pvBack(){
+  if(state.pvDirect){ state.pvDirect = false; location.replace(location.pathname + location.search + '#collection'); return; }
+  if(history.length > 1) history.back(); else location.hash = '#collection';
+}
+
+function sharePiece(){
+  if(!state.pv) return;
+  const p = state.products.find(x => x.code === state.pv.code); if(!p) return;
+  const name = p.name || T('pieceName')(catLabel(p.cat));
+  const url = location.origin + location.pathname + '#/p/' + p.code;
+  if(navigator.share){ navigator.share({ title: 'NAQSH · ' + name, text: name + ' — ' + p.code, url }).catch(() => {}); return; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(() => {
+      const c = $('#pvCrumb'); if(!c) return;
+      const old = c.textContent; c.textContent = T('linkCopied');
+      setTimeout(() => { c.textContent = old }, 1600);
+    }).catch(() => {});
+  }
+}
+
+function setTab(name){
+  const tabs = document.querySelectorAll('.tabs .tab');
+  if(!tabs.length) return;
+  const at = name === null ? (window.scrollY > 260 ? 'shop' : 'home') : name;
+  tabs.forEach(t => t.classList.toggle('on', t.dataset.tab === at));
+}
+
+function initTabs(){
+  const cart = $('#tabCart');
+  if(cart) cart.addEventListener('click', openCart);
+  let raf = 0;
+  window.addEventListener('scroll', () => {
+    if(raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; const pv = $('#pv'); if(pv && !pv.classList.contains('on')) setTab(null) });
+  }, { passive: true });
+  setTab(null);
+}
+
+function route(){
+  const m = /^#\/p\/([A-Za-z0-9_-]+)/.exec(location.hash || '');
+  if(m){
+    const p = state.products.find(x => x.code === m[1]);
+    if(!p){ showPv(false); return; }
+    renderProduct(m[1]);
+    const scroller = $('#pvScroll'); if(scroller) scroller.scrollTop = 0;
+    showPv(true);
+    document.title = (p.name || T('pieceName')(catLabel(p.cat))) + ' · ' + p.code + ' | NAQSH';
+    setTab('');
+  } else {
+    showPv(false);
+    document.title = state.lang === 'ar' ? 'نقش | تابلوهات من المصنع — فن يحكي بيتك' : 'NAQSH | Tableaux from the workshop';
+    setTab(null);
+  }
 }
 
 /* ---------- cart ---------- */
 function cartCount(){ return state.cart.reduce((n, i) => n + i.qty, 0) }
 function saveCart(){ store.set('naqsh_cart_v1', state.cart); paintCount() }
 function paintCount(){
-  const c = $('#cartCount'); const n = cartCount();
-  c.textContent = n; c.hidden = n === 0;
+  const n = cartCount();
+  const c = $('#cartCount'); if(c){ c.textContent = n; c.hidden = n === 0; }
+  const b = $('#tabBadge'); if(b){ b.textContent = n; b.hidden = n === 0; }
 }
-function addToCart(code, qty = 1){
-  const line = state.cart.find(i => i.code === code);
-  if(line) line.qty = Math.min(99, line.qty + qty); else state.cart.push({code, qty});
+const lineKey = (code, size) => code + '|' + (size || '');
+function addToCart(code, qty = 1, size = ''){
+  const k = lineKey(code, size);
+  const line = state.cart.find(i => lineKey(i.code, i.size) === k);
+  if(line) line.qty = Math.min(99, line.qty + qty); else state.cart.push({code, qty, size});
   saveCart(); renderCart();
 }
-function setQty(code, qty){
-  const line = state.cart.find(i => i.code === code); if(!line) return;
+function setQty(key, qty){
+  const line = state.cart.find(i => lineKey(i.code, i.size) === key); if(!line) return;
   line.qty = Math.max(1, Math.min(99, qty));
   saveCart(); renderCart();
 }
-function removeLine(code){
-  state.cart = state.cart.filter(i => i.code !== code);
+function removeLine(key){
+  state.cart = state.cart.filter(i => lineKey(i.code, i.size) !== key);
   saveCart(); renderCart();
 }
 function cartRows(){
   return state.cart.map(i => {
     const p = state.products.find(x => x.code === i.code) || {code:i.code, img:'', cat:''};
-    return {...i, p};
+    return {...i, p, key: lineKey(i.code, i.size)};
   });
 }
 function renderCart(){
@@ -244,14 +391,14 @@ function renderCart(){
       <img src="${r.p.img}" alt="${esc(r.p.code)}" loading="lazy">
       <div class="t">
         <b>${esc(r.p.code)}</b>
-        <span>${esc(catLabel(r.p.cat))}</span>
+        <span>${esc(catLabel(r.p.cat))}${r.size ? ' · ' + esc(T('sizeWord')) + ' <span dir="ltr">' + esc(r.size) + '</span>' : ''}</span>
         <div class="qty">
-          <button type="button" data-q="${r.p.code}" data-d="-1">−</button>
-          <input value="${r.qty}" inputmode="numeric" data-qi="${r.p.code}" aria-label="qty">
-          <button type="button" data-q="${r.p.code}" data-d="1">+</button>
+          <button type="button" data-q="${esc(r.key)}" data-d="-1">−</button>
+          <input value="${r.qty}" inputmode="numeric" data-qi="${esc(r.key)}" aria-label="qty">
+          <button type="button" data-q="${esc(r.key)}" data-d="1">+</button>
         </div>
       </div>
-      <button type="button" class="rm" data-rm="${r.p.code}">${esc(T('remove'))}</button>
+      <button type="button" class="rm" data-rm="${esc(r.key)}">${esc(T('remove'))}</button>
     </div>`).join('');
   foot.innerHTML = `
     <div class="sum"><span>${esc(T('cartTitle'))}</span><b>${cartCount()} ${esc(T('items'))}</b></div>
@@ -267,8 +414,8 @@ function renderCart(){
       <span class="hint">${esc(T('hint'))}</span>
     </form>`;
   box.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
-    const r = rows.find(x => x.p.code === b.dataset.q);
-    setQty(b.dataset.q, r.qty + (+b.dataset.d));
+    const r = rows.find(x => x.key === b.dataset.q);
+    if(r) setQty(b.dataset.q, r.qty + (+b.dataset.d));
   }));
   box.querySelectorAll('[data-qi]').forEach(inp => inp.addEventListener('change', () => setQty(inp.dataset.qi, +inp.value || 1)));
   box.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => removeLine(b.dataset.rm)));
@@ -277,7 +424,7 @@ function renderCart(){
 
 function orderMessage(data){
   const L = I18N[state.lang];
-  const lines = cartRows().map(r => `• ${r.p.code} × ${r.qty}`).join('\n');
+  const lines = cartRows().map(r => `• ${r.p.code} × ${r.qty}` + (r.size ? ` — ${L.sizeWord} ${ltr(r.size)}` : '')).join('\n');
   const parts = [L.orderIntro, '', lines, ''];
   parts.push(`${L.orderName}: ${data.name}`);
   parts.push(`${L.orderPhone}: ${data.phone}`);
@@ -313,7 +460,9 @@ function openCart(){
 }
 function closeCart(){
   $('#drawer').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true');
-  $('#scrim').classList.remove('on'); document.body.classList.remove('lock');
+  $('#scrim').classList.remove('on');
+  const pv = $('#pv');
+  document.body.classList.toggle('lock', !!(pv && pv.classList.contains('on')));
 }
 
 /* ---------- language ---------- */
@@ -331,6 +480,10 @@ function applyLang(lang){
   document.getElementById('waWhole').href = WA(T('waWhole'));
   document.getElementById('waFoot').href = WA(T('waHello'));
   document.getElementById('waFab').href = WA(T('waHello'));
+  const tabWa = document.getElementById('tabWa');
+  if(tabWa){ tabWa.href = WA(T('waHello')); tabWa.target = '_blank'; tabWa.rel = 'noopener' }
+  const pvOpen = document.getElementById('pv');
+  if(pvOpen && pvOpen.classList.contains('on') && state.pv && state.pv.code) renderProduct(state.pv.code);
   renderChips(); renderGrid(); renderCart();
   store.set('naqsh_lang', lang);
 }
@@ -344,6 +497,8 @@ async function boot(){
     const res = await fetch('assets/data.json', {cache:'no-cache'});
     const data = await res.json();
     state.products = data.products || [];
+    state.sizes = (data.sizes && data.sizes.length) ? data.sizes : ['30×40','40×60','50×70','60×90','70×100'];
+    state.cats = data.categories || null;
   }catch(e){ state.products = []; console.error('catalog failed', e); }
   state.cart = state.cart.filter(i => state.products.some(p => p.code === i.code));
   paintCount();
@@ -352,14 +507,31 @@ async function boot(){
   $('#openCart').addEventListener('click', openCart);
   $('#closeCart').addEventListener('click', closeCart);
   $('#scrim').addEventListener('click', closeCart);
-  $('#pdClose').addEventListener('click', () => $('#pd').close());
+  const pdClose = $('#pdClose'); if(pdClose) pdClose.addEventListener('click', () => $('#pd').close());
   $('#q').addEventListener('input', e => { state.q = e.target.value; renderGrid() });
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#drawer').classList.contains('on')) closeCart() });
-  $('#pd').addEventListener('click', e => { if(e.target.id === 'pd') e.currentTarget.close() });
+  const pd = $('#pd'); if(pd) pd.addEventListener('click', e => { if(e.target.id === 'pd') e.currentTarget.close() });
   const hero = document.querySelector('.hero'), fab = document.getElementById('waFab');
   if(hero && fab && 'IntersectionObserver' in window){
     new IntersectionObserver(([e]) => fab.classList.toggle('show', !e.isIntersecting), {rootMargin:'-40px 0px 0px 0px'}).observe(hero);
   } else if(fab){ fab.classList.add('show') }
+
+  /* app shell: routing, bottom tabs, launch screen */
+  initTabs();
+  const back = $('#pvBack'), share = $('#pvShare');
+  if(back) back.addEventListener('click', pvBack);
+  if(share) share.addEventListener('click', sharePiece);
+  route();
+  window.addEventListener('hashchange', route);
+  const splash = document.getElementById('splash');
+  if(splash){
+    /* keep the launch screen up for a beat so it reads as an app opening, not a flash */
+    const left = Math.max(0, 950 - (performance.now() - BOOT_T0));
+    setTimeout(() => {
+      splash.classList.add('gone');
+      setTimeout(() => splash.remove(), 800);
+    }, left);
+  }
 }
 document.addEventListener('DOMContentLoaded', boot);
