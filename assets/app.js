@@ -343,7 +343,7 @@ function route(){
     setTab('');
   } else {
     showPv(false);
-    document.title = state.lang === 'ar' ? 'نقش | تابلوهات من المصنع — فن يحكي بيتك' : 'NAQSH | Tableaux from the workshop';
+    document.title = state.lang === 'ar' ? 'نقش | تابلوهات من المصنع — نقش.. يحكي بيتك' : 'NAQSH | Tableaux from the workshop';
     setTab(null);
   }
 }
@@ -471,7 +471,7 @@ function applyLang(lang){
   const L = I18N[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = L.dir;
-  document.title = lang === 'ar' ? 'نقش | تابلوهات من المصنع — فن يحكي بيتك' : 'NAQSH | Tableaux from the workshop';
+  document.title = lang === 'ar' ? 'نقش | تابلوهات من المصنع — نقش.. يحكي بيتك' : 'NAQSH | Tableaux from the workshop';
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T(el.dataset.i18n) });
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = T(el.dataset.i18nHtml) });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = T(el.dataset.i18nPh) });
