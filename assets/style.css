@@ -444,9 +444,9 @@ html.xmas .xmas-greet{display:flex}html.xmas .xmas-snow{display:block}
 .xmas-greet{background:linear-gradient(180deg,var(--sand),var(--cream));border-bottom:1px solid var(--line);text-align:center;line-height:1}
 html.xmas .xmas-greet{align-items:center;justify-content:center;gap:9px;padding:0 10px}
 .xmas-greet span[data-i18n]{display:inline-block;padding:6px 2px 7px;font-size:11.5px;letter-spacing:.14em;color:var(--muted);text-align:center}
-.xmas-greet .xmas-tree{display:none;line-height:0;color:var(--esp)}
+.xmas-greet .xmas-tree{display:none;line-height:0;color:var(--esp);border-radius:50%;background:radial-gradient(circle at 50% 56%,rgba(255,255,255,.8) 0%,rgba(255,255,255,.45) 45%,rgba(255,255,255,0) 72%)}
 html.xmas .xmas-greet .xmas-tree{display:inline-flex;align-items:center}
-.xmas-greet .xmas-tree svg{display:block;height:24px;width:auto}
+.xmas-greet .xmas-tree svg{display:block;height:34px;width:auto}
 .xmas-greet .xmas-tree--flip{transform:scaleX(-1)}
 @keyframes naqsh-twinkle{0%,100%{opacity:.4}50%{opacity:1}}
 .xmas-greet .xmas-star{animation:naqsh-twinkle 4.6s ease-in-out infinite}
