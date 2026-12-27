@@ -4,10 +4,18 @@ const PHONE = '201021199543';
 const WA = t => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t);
 const SITE = 'https://sieftamer703-cell.github.io/naqsh-store/';
 
+/* Christmas mode. The greeting line, the snow and the logo shine are all
+   hidden in CSS unless <html> carries the class "xmas"; we add it only
+   before the cutoff below, so the whole thing switches itself off after
+   2027-01-07 23:59 Cairo with no new deploy. */
+const XMAS_UNTIL = Date.parse('2027-01-07T23:59:00+02:00');
+try{ if (Date.now() < XMAS_UNTIL) document.documentElement.classList.add('xmas') }catch(e){}
+
 const I18N = {
  ar: {
   dir:'rtl', slogan:'نقش.. يحكي بيتك',
   strip1:'من المصنع على طول', strip2:'جملة وقطاعي', strip3:'أي مقاس وأي تصميم', strip4:'توصيل لكل المحافظات',
+  xmasGreet:'كل سنة وأنتم بخير',
   nav1:'المجموعة', nav2:'تصميم خاص', nav3:'الجملة', nav4:'كيف تطلب',
   heroKicker:'مصنع نقش للتابلوهات',
   heroH1:'تابلوهات بتتحاك بإيدينا <em>وبتحكي بيتك</em>',
@@ -61,6 +69,7 @@ const I18N = {
  en: {
   dir:'ltr', slogan:'Naqsh · it speaks your home',
   strip1:'Straight from the workshop', strip2:'Wholesale & retail', strip3:'Any size, any design', strip4:'Delivery across Egypt',
+  xmasGreet:"Season's Greetings",
   nav1:'Collection', nav2:'Custom', nav3:'Wholesale', nav4:'How to order',
   heroKicker:'NAQSH tableau workshop',
   heroH1:'Handmade tableaux that <em>speak your home</em>',

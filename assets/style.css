@@ -429,3 +429,64 @@ html{-webkit-tap-highlight-color:transparent}
  .chips{order:2;flex:1 1 100%}
  .search{order:1;flex:1 1 100%;width:auto}
 }
+
+/* ============================================================
+   Christmas mode — light snow, a small greeting line above the
+   header, and a subtle gold shine on the logo. Everything is
+   hidden unless <html> has class "xmas", and app.js sets that
+   class only until 2027-01-07 23:59 Cairo, so it all disappears
+   on its own after that date with no new deploy.
+   ============================================================ */
+.xmas-greet,.xmas-snow{display:none}
+html.xmas .xmas-greet,html.xmas .xmas-snow{display:block}
+
+/* greeting line above the header */
+.xmas-greet{background:linear-gradient(180deg,var(--sand),var(--cream));border-bottom:1px solid var(--line);text-align:center;line-height:1}
+.xmas-greet span{display:inline-block;padding:6px 8px 7px;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.xmas-greet span::before{content:"";display:inline-block;width:4px;height:4px;margin-inline-end:8px;border-radius:50%;background:var(--gold);opacity:.75;vertical-align:middle}
+
+/* light snow: 20 flakes, transform-only animation, no images or libraries */
+.xmas-snow{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;opacity:.95}
+.xmas-snow i{position:absolute;top:-8vh;display:block;border-radius:50%;background:#f2f7fb;box-shadow:0 0 4px rgba(255,255,255,.85),0 1px 3px rgba(74,53,42,.3);animation:naqsh-snow 20s linear infinite;will-change:transform}
+@keyframes naqsh-snow{
+ 0%{transform:translate3d(0,-10vh,0)}
+ 50%{transform:translate3d(12px,52vh,0)}
+ 100%{transform:translate3d(-6px,112vh,0)}
+}
+.xmas-snow i:nth-child(1){inset-inline-start:3%;width:7px;height:7px;animation-duration:18s;animation-delay:-2s}
+.xmas-snow i:nth-child(2){inset-inline-start:7%;width:5px;height:5px;animation-duration:22s;animation-delay:-9s}
+.xmas-snow i:nth-child(3){inset-inline-start:11%;width:8px;height:8px;animation-duration:20s;animation-delay:-14s}
+.xmas-snow i:nth-child(4){inset-inline-start:15%;width:6px;height:6px;animation-duration:25s;animation-delay:-4s}
+.xmas-snow i:nth-child(5){inset-inline-start:19%;width:9px;height:9px;animation-duration:17s;animation-delay:-11s}
+.xmas-snow i:nth-child(6){inset-inline-start:23%;width:5px;height:5px;animation-duration:23s;animation-delay:-18s}
+.xmas-snow i:nth-child(7){inset-inline-start:27%;width:7px;height:7px;animation-duration:19s;animation-delay:-6s}
+.xmas-snow i:nth-child(8){inset-inline-start:31%;width:6px;height:6px;animation-duration:21s;animation-delay:-15s}
+.xmas-snow i:nth-child(9){inset-inline-start:35%;width:8px;height:8px;animation-duration:26s;animation-delay:-1s}
+.xmas-snow i:nth-child(10){inset-inline-start:39%;width:6px;height:6px;animation-duration:18s;animation-delay:-8s}
+.xmas-snow i:nth-child(11){inset-inline-start:43%;width:5px;height:5px;animation-duration:24s;animation-delay:-12s}
+.xmas-snow i:nth-child(12){inset-inline-start:47%;width:7px;height:7px;animation-duration:20s;animation-delay:-20s}
+.xmas-snow i:nth-child(13){inset-inline-start:51%;width:9px;height:9px;animation-duration:22s;animation-delay:-3s}
+.xmas-snow i:nth-child(14){inset-inline-start:55%;width:6px;height:6px;animation-duration:27s;animation-delay:-10s}
+.xmas-snow i:nth-child(15){inset-inline-start:59%;width:5px;height:5px;animation-duration:19s;animation-delay:-16s}
+.xmas-snow i:nth-child(16){inset-inline-start:63%;width:8px;height:8px;animation-duration:23s;animation-delay:-5s}
+.xmas-snow i:nth-child(17){inset-inline-start:67%;width:6px;height:6px;animation-duration:21s;animation-delay:-13s}
+.xmas-snow i:nth-child(18){inset-inline-start:71%;width:5px;height:5px;animation-duration:18s;animation-delay:-7s}
+.xmas-snow i:nth-child(19){inset-inline-start:75%;width:7px;height:7px;animation-duration:25s;animation-delay:-19s}
+.xmas-snow i:nth-child(20){inset-inline-start:79%;width:6px;height:6px;animation-duration:20s;animation-delay:-17s}
+.xmas-snow i:nth-child(21){inset-inline-start:84%;width:8px;height:8px;animation-duration:22s;animation-delay:-9s}
+.xmas-snow i:nth-child(22){inset-inline-start:89%;width:5px;height:5px;animation-duration:24s;animation-delay:-6s}
+.xmas-snow i:nth-child(23){inset-inline-start:94%;width:7px;height:7px;animation-duration:19s;animation-delay:-14s}
+.xmas-snow i:nth-child(24){inset-inline-start:98%;width:6px;height:6px;animation-duration:21s;animation-delay:-11s}
+
+/* subtle gold shine on the logo wordmark and a soft glow on the mark */
+@keyframes naqsh-shine{0%,58%{background-position:120% 0}78%,100%{background-position:-25% 0}}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+ html.xmas .brand b{background-image:linear-gradient(100deg,var(--esp) 0%,var(--esp) 41%,var(--gold) 50%,var(--esp) 59%,var(--esp) 100%);background-size:230% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:naqsh-shine 7s ease-in-out infinite}
+}
+@keyframes naqsh-glow{0%,100%{box-shadow:0 0 0 0 rgba(190,149,87,0)}50%{box-shadow:0 0 12px 0 rgba(190,149,87,.4)}}
+html.xmas .brand img{animation:naqsh-glow 7s ease-in-out infinite}
+
+/* respect the motion preference: no falling snow at all */
+@media(prefers-reduced-motion:reduce){
+ html.xmas .xmas-snow{display:none}
+}
