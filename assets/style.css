@@ -460,31 +460,42 @@ html.xmas .xmas-greet .xmas-tree{display:inline-flex;align-items:center}
  50%{transform:translate3d(12px,52vh,0)}
  100%{transform:translate3d(-6px,112vh,0)}
 }
-.xmas-snow i:nth-child(1){inset-inline-start:3%;width:7px;height:7px;animation-duration:18s;animation-delay:-2s}
-.xmas-snow i:nth-child(2){inset-inline-start:7%;width:5px;height:5px;animation-duration:22s;animation-delay:-9s}
-.xmas-snow i:nth-child(3){inset-inline-start:11%;width:8px;height:8px;animation-duration:20s;animation-delay:-14s}
-.xmas-snow i:nth-child(4){inset-inline-start:15%;width:6px;height:6px;animation-duration:25s;animation-delay:-4s}
-.xmas-snow i:nth-child(5){inset-inline-start:19%;width:9px;height:9px;animation-duration:17s;animation-delay:-11s}
-.xmas-snow i:nth-child(6){inset-inline-start:23%;width:5px;height:5px;animation-duration:23s;animation-delay:-18s}
-.xmas-snow i:nth-child(7){inset-inline-start:27%;width:7px;height:7px;animation-duration:19s;animation-delay:-6s}
-.xmas-snow i:nth-child(8){inset-inline-start:31%;width:6px;height:6px;animation-duration:21s;animation-delay:-15s}
-.xmas-snow i:nth-child(9){inset-inline-start:35%;width:8px;height:8px;animation-duration:26s;animation-delay:-1s}
-.xmas-snow i:nth-child(10){inset-inline-start:39%;width:6px;height:6px;animation-duration:18s;animation-delay:-8s}
-.xmas-snow i:nth-child(11){inset-inline-start:43%;width:5px;height:5px;animation-duration:24s;animation-delay:-12s}
-.xmas-snow i:nth-child(12){inset-inline-start:47%;width:7px;height:7px;animation-duration:20s;animation-delay:-20s}
-.xmas-snow i:nth-child(13){inset-inline-start:51%;width:9px;height:9px;animation-duration:22s;animation-delay:-3s}
-.xmas-snow i:nth-child(14){inset-inline-start:55%;width:6px;height:6px;animation-duration:27s;animation-delay:-10s}
-.xmas-snow i:nth-child(15){inset-inline-start:59%;width:5px;height:5px;animation-duration:19s;animation-delay:-16s}
-.xmas-snow i:nth-child(16){inset-inline-start:63%;width:8px;height:8px;animation-duration:23s;animation-delay:-5s}
-.xmas-snow i:nth-child(17){inset-inline-start:67%;width:6px;height:6px;animation-duration:21s;animation-delay:-13s}
-.xmas-snow i:nth-child(18){inset-inline-start:71%;width:5px;height:5px;animation-duration:18s;animation-delay:-7s}
-.xmas-snow i:nth-child(19){inset-inline-start:75%;width:7px;height:7px;animation-duration:25s;animation-delay:-19s}
-.xmas-snow i:nth-child(20){inset-inline-start:79%;width:6px;height:6px;animation-duration:20s;animation-delay:-17s}
-.xmas-snow i:nth-child(21){inset-inline-start:84%;width:8px;height:8px;animation-duration:22s;animation-delay:-9s}
-.xmas-snow i:nth-child(22){inset-inline-start:89%;width:5px;height:5px;animation-duration:24s;animation-delay:-6s}
-.xmas-snow i:nth-child(23){inset-inline-start:94%;width:7px;height:7px;animation-duration:19s;animation-delay:-14s}
-.xmas-snow i:nth-child(24){inset-inline-start:98%;width:6px;height:6px;animation-duration:21s;animation-delay:-11s}
-
+.xmas-snow i:nth-child(1){inset-inline-start:1.6%;width:4.5px;height:4.5px;animation-duration:20.7s;animation-delay:-1.3s;opacity:.7;}
+.xmas-snow i:nth-child(2){inset-inline-start:3.8%;width:9.0px;height:9.0px;animation-duration:16.7s;animation-delay:-13.2s;}
+.xmas-snow i:nth-child(3){inset-inline-start:6.5%;width:7.0px;height:7.0px;animation-duration:16.8s;animation-delay:-2.4s;opacity:.85;}
+.xmas-snow i:nth-child(4){inset-inline-start:9.2%;width:9.0px;height:9.0px;animation-duration:17.5s;animation-delay:-5.8s;opacity:.7;}
+.xmas-snow i:nth-child(5){inset-inline-start:13.2%;width:3.5px;height:3.5px;animation-duration:22.9s;animation-delay:-10.3s;}
+.xmas-snow i:nth-child(6){inset-inline-start:14.6%;width:4.5px;height:4.5px;animation-duration:19.5s;animation-delay:-3.8s;}
+.xmas-snow i:nth-child(7){inset-inline-start:18.6%;width:8.0px;height:8.0px;animation-duration:25.8s;animation-delay:-4.7s;opacity:.7;}
+.xmas-snow i:nth-child(8){inset-inline-start:21.4%;width:5.0px;height:5.0px;animation-duration:20.5s;animation-delay:-14.2s;}
+.xmas-snow i:nth-child(9){inset-inline-start:24.1%;width:9.0px;height:9.0px;animation-duration:18.5s;animation-delay:-17.7s;opacity:.85;}
+.xmas-snow i:nth-child(10){inset-inline-start:27.4%;width:7.5px;height:7.5px;animation-duration:23.0s;animation-delay:-11.8s;opacity:.85;}
+.xmas-snow i:nth-child(11){inset-inline-start:28.8%;width:4.5px;height:4.5px;animation-duration:24.4s;animation-delay:-6.3s;opacity:.7;}
+.xmas-snow i:nth-child(12){inset-inline-start:31.7%;width:7.5px;height:7.5px;animation-duration:26.5s;animation-delay:-19.0s;opacity:.85;}
+.xmas-snow i:nth-child(13){inset-inline-start:35.2%;width:4.0px;height:4.0px;animation-duration:17.4s;animation-delay:-10.9s;opacity:.85;}
+.xmas-snow i:nth-child(14){inset-inline-start:36.8%;width:7.5px;height:7.5px;animation-duration:21.1s;animation-delay:-25.0s;}
+.xmas-snow i:nth-child(15){inset-inline-start:41.0%;width:9.0px;height:9.0px;animation-duration:25.5s;animation-delay:-21.3s;opacity:.85;}
+.xmas-snow i:nth-child(16){inset-inline-start:43.6%;width:9.0px;height:9.0px;animation-duration:22.0s;animation-delay:-20.7s;}
+.xmas-snow i:nth-child(17){inset-inline-start:46.7%;width:5.5px;height:5.5px;animation-duration:21.7s;animation-delay:-17.3s;}
+.xmas-snow i:nth-child(18){inset-inline-start:49.2%;width:5.5px;height:5.5px;animation-duration:23.8s;animation-delay:-25.8s;opacity:.85;}
+.xmas-snow i:nth-child(19){inset-inline-start:50.9%;width:7.0px;height:7.0px;animation-duration:26.6s;animation-delay:-9.0s;opacity:.85;}
+.xmas-snow i:nth-child(20){inset-inline-start:53.8%;width:9.0px;height:9.0px;animation-duration:17.4s;animation-delay:-1.5s;opacity:.85;}
+.xmas-snow i:nth-child(21){inset-inline-start:56.0%;width:5.0px;height:5.0px;animation-duration:20.8s;animation-delay:-23.8s;opacity:.85;}
+.xmas-snow i:nth-child(22){inset-inline-start:58.6%;width:7.5px;height:7.5px;animation-duration:20.8s;animation-delay:-7.2s;}
+.xmas-snow i:nth-child(23){inset-inline-start:63.1%;width:8.0px;height:8.0px;animation-duration:19.3s;animation-delay:-10.8s;opacity:.85;}
+.xmas-snow i:nth-child(24){inset-inline-start:65.5%;width:7.0px;height:7.0px;animation-duration:27.5s;animation-delay:-3.9s;}
+.xmas-snow i:nth-child(25){inset-inline-start:67.0%;width:10.0px;height:10.0px;animation-duration:18.8s;animation-delay:-12.6s;opacity:.7;}
+.xmas-snow i:nth-child(26){inset-inline-start:69.8%;width:5.5px;height:5.5px;animation-duration:16.0s;animation-delay:-10.9s;opacity:.85;}
+.xmas-snow i:nth-child(27){inset-inline-start:73.6%;width:6.0px;height:6.0px;animation-duration:27.4s;animation-delay:-18.0s;opacity:.7;}
+.xmas-snow i:nth-child(28){inset-inline-start:77.1%;width:10.0px;height:10.0px;animation-duration:24.1s;animation-delay:-1.4s;opacity:.7;}
+.xmas-snow i:nth-child(29){inset-inline-start:79.5%;width:7.0px;height:7.0px;animation-duration:20.8s;animation-delay:-10.2s;opacity:.85;}
+.xmas-snow i:nth-child(30){inset-inline-start:81.9%;width:3.5px;height:3.5px;animation-duration:18.3s;animation-delay:-25.6s;opacity:.85;}
+.xmas-snow i:nth-child(31){inset-inline-start:83.5%;width:6.0px;height:6.0px;animation-duration:23.2s;animation-delay:-2.7s;opacity:.7;}
+.xmas-snow i:nth-child(32){inset-inline-start:86.2%;width:4.0px;height:4.0px;animation-duration:27.4s;animation-delay:-16.0s;}
+.xmas-snow i:nth-child(33){inset-inline-start:90.7%;width:9.0px;height:9.0px;animation-duration:20.5s;animation-delay:-16.5s;opacity:.85;}
+.xmas-snow i:nth-child(34){inset-inline-start:92.8%;width:7.5px;height:7.5px;animation-duration:17.5s;animation-delay:-22.1s;opacity:.85;}
+.xmas-snow i:nth-child(35){inset-inline-start:95.2%;width:5.5px;height:5.5px;animation-duration:17.0s;animation-delay:-2.7s;opacity:.85;}
+.xmas-snow i:nth-child(36){inset-inline-start:98.5%;width:7.5px;height:7.5px;animation-duration:25.9s;animation-delay:-4.2s;}
 /* subtle gold shine on the logo wordmark and a soft glow on the mark */
 @keyframes naqsh-shine{0%,58%{background-position:120% 0}78%,100%{background-position:-25% 0}}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
@@ -498,3 +509,15 @@ html.xmas .brand img{animation:naqsh-glow 7s ease-in-out infinite}
  html.xmas .xmas-snow{display:none}
  .xmas-greet .xmas-star{animation:none;opacity:1}
 }
+
+/* whole-page festive atmosphere: a warm cream wash instead of flat cream,
+   two very soft gold glows at the top and bottom edges, and a faint star /
+   ornament tile. Product cards keep their own solid white, so contrast and
+   readability do not change and the photos stay the hero. Everything here is
+   scoped to html.xmas, which app.js removes after 2027-01-07 23:59 Cairo. */
+html.xmas body{background-color:#f8f2e6;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27340%27%20height%3D%27340%27%20viewBox%3D%270%200%20340%20340%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23be9557%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20opacity%3D%27.06%27%3E%3Cpath%20d%3D%27M131.0%20244.0%20L153.0%20244.0%27%2F%3E%3Cpath%20d%3D%27M136.5%20234.5%20L147.5%20253.5%27%2F%3E%3Cpath%20d%3D%27M147.5%20234.5%20L136.5%20253.5%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23be9557%27%3E%3Cpath%20d%3D%27M62.0%2052.0%2064.9%2060.0%2073.4%2060.3%2066.8%2065.5%2069.1%2073.7%2062.0%2069.0%2054.9%2073.7%2057.2%2065.5%2050.6%2060.3%2059.1%2060.0Z%27%20opacity%3D%27.07%27%2F%3E%3Cpath%20d%3D%27M252%20110%20254.6%20115.4%20260%20118%20254.6%20120.6%20252%20126%20249.4%20120.6%20244%20118%20249.4%20115.4Z%27%20opacity%3D%27.065%27%2F%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27292%27%20r%3D%271.7%27%20opacity%3D%27.09%27%2F%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%27300%27%20r%3D%271.5%27%20opacity%3D%27.08%27%2F%3E%3Ccircle%20cx%3D%27196%27%20cy%3D%2734%27%20r%3D%271.3%27%20opacity%3D%27.08%27%2F%3E%3Ccircle%20cx%3D%27316%27%20cy%3D%27186%27%20r%3D%271.2%27%20opacity%3D%27.07%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),radial-gradient(1150px 480px at 50% -8%,rgba(190,149,87,.14),rgba(190,149,87,0) 72%),radial-gradient(1050px 440px at 50% 106%,rgba(190,149,87,.12),rgba(190,149,87,0) 72%),linear-gradient(180deg,#fbf6ec 0%,#f6efe0 40%,#f8f2e6 72%,#fbf6ec 100%);background-repeat:repeat,no-repeat,no-repeat,no-repeat;background-position:0 0,50% 0,50% 100%,0 0;background-size:340px 340px,100% 560px,100% 520px,100% 100%;background-attachment:scroll}
+html.xmas .hero{background:transparent}
+html.xmas .filters{background:rgba(250,245,236,.9)}
+/* the page's bottom edge is the dark footer, so the lower glow lives on the
+   footer's own top edge where it can actually be seen */
+html.xmas footer{background-color:#20140f;background-image:radial-gradient(760px 200px at 50% 0,rgba(190,149,87,.16),rgba(190,149,87,0) 72%);background-repeat:no-repeat}
