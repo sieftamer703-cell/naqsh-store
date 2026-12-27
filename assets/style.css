@@ -438,12 +438,19 @@ html{-webkit-tap-highlight-color:transparent}
    on its own after that date with no new deploy.
    ============================================================ */
 .xmas-greet,.xmas-snow{display:none}
-html.xmas .xmas-greet,html.xmas .xmas-snow{display:block}
+html.xmas .xmas-greet{display:flex}html.xmas .xmas-snow{display:block}
 
 /* greeting line above the header */
 .xmas-greet{background:linear-gradient(180deg,var(--sand),var(--cream));border-bottom:1px solid var(--line);text-align:center;line-height:1}
-.xmas-greet span{display:inline-block;padding:6px 8px 7px;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
-.xmas-greet span::before{content:"";display:inline-block;width:4px;height:4px;margin-inline-end:8px;border-radius:50%;background:var(--gold);opacity:.75;vertical-align:middle}
+html.xmas .xmas-greet{align-items:center;justify-content:center;gap:9px;padding:0 10px}
+.xmas-greet span[data-i18n]{display:inline-block;padding:6px 2px 7px;font-size:11.5px;letter-spacing:.14em;color:var(--muted);text-align:center}
+.xmas-greet .xmas-tree{display:none;line-height:0;color:var(--esp)}
+html.xmas .xmas-greet .xmas-tree{display:inline-flex;align-items:center}
+.xmas-greet .xmas-tree svg{display:block;height:24px;width:auto}
+.xmas-greet .xmas-tree--flip{transform:scaleX(-1)}
+@keyframes naqsh-twinkle{0%,100%{opacity:.4}50%{opacity:1}}
+.xmas-greet .xmas-star{animation:naqsh-twinkle 4.6s ease-in-out infinite}
+.xmas-greet .xmas-tree--flip .xmas-star{animation-delay:-2.3s}
 
 /* light snow: 20 flakes, transform-only animation, no images or libraries */
 .xmas-snow{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;opacity:.95}
@@ -489,4 +496,5 @@ html.xmas .brand img{animation:naqsh-glow 7s ease-in-out infinite}
 /* respect the motion preference: no falling snow at all */
 @media(prefers-reduced-motion:reduce){
  html.xmas .xmas-snow{display:none}
+ .xmas-greet .xmas-star{animation:none;opacity:1}
 }

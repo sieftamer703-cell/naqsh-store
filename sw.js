@@ -2,7 +2,7 @@
    The shell is precached so the app opens offline.
    Product content (assets/data.json, img/*) is fetched network-first / cached on use,
    so new pieces appear without touching this file. Bump VERSION only when the shell changes. */
-const VERSION = 'naqsh-v3';
+const VERSION = 'naqsh-v4';
 const CACHE = VERSION;
 
 const SHELL = [
